@@ -1,0 +1,15 @@
+services:
+  server:
+    build: ./server
+    ports:
+      - "4000:4000"
+    volumes:
+      - ./server/data:/app/data
+    environment:
+      - JWT_SECRET=supersecret_dev_key
+  client:
+    build: ./client
+    ports:
+      - "3000:3000"
+    depends_on:
+      - server
